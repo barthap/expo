@@ -106,7 +106,7 @@ Pod::Spec.new do |s|
   install_modules_dependencies(s)
 
   s.source_files = 'ios/**/*.{h,m,mm,swift}'
-  s.exclude_files = 'ios/Tests'
+  s.exclude_files = ['ios/Tests', 'ios/Benchmarks']
   s.compiler_flags = compiler_flags
   s.private_header_files = ['ios/**/Swift.h']
 
@@ -114,5 +114,12 @@ Pod::Spec.new do |s|
     # ExpoModulesCore requires React-hermes or React-jsc in tests, add ExpoModulesTestCore for the underlying dependencies
     test_spec.dependency 'ExpoModulesTestCore'
     test_spec.source_files = 'ios/Tests'
+  end
+
+  # Performance benchmarks, run with `et native-unit-tests --benchmarks`. A separate spec, so unit
+  # test runs neither build nor run them.
+  s.test_spec 'Benchmarks' do |test_spec|
+    test_spec.dependency 'ExpoModulesTestCore'
+    test_spec.source_files = 'ios/Benchmarks'
   end
 end

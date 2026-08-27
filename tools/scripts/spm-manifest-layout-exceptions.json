@@ -26,9 +26,6 @@
   "packages/expo-battery/Package.swift": {
     "ExpoBattery": "Target files are in ios, not ios/ExpoBattery"
   },
-  "packages/expo-blob/Package.swift": {
-    "ExpoBlob": "Target files are in ios, not ios/ExpoBlob"
-  },
   "packages/expo-blur/Package.swift": {
     "ExpoBlur": "Target files are in ios, not ios/ExpoBlur"
   },
