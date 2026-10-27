@@ -221,6 +221,35 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
+  - Expo/Benchmarks (59.0.5):
+    - ExpoModulesCore
+    - ExpoModulesJSI
+    - ExpoModulesTestCore
+    - hermes-engine
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-FabricImage
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTAppDelegate
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactAppDependencyProvider
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
   - Expo/Tests (59.0.5):
     - ExpoModulesCore
     - ExpoModulesJSI
@@ -294,14 +323,6 @@ PODS:
   - ExpoBattery (59.0.0):
     - ExpoModulesCore
   - ExpoBattery/Tests (59.0.0):
-    - ExpoModulesCore
-    - ExpoModulesTestCore
-  - ExpoBlob (59.0.0):
-    - ExpoModulesCore
-  - ExpoBlob/Benchmarks (59.0.0):
-    - ExpoModulesCore
-    - ExpoModulesTestCore
-  - ExpoBlob/Tests (59.0.0):
     - ExpoModulesCore
     - ExpoModulesTestCore
   - ExpoBlur (59.0.1):
@@ -3689,6 +3710,7 @@ DEPENDENCIES:
   - expo-dev-menu (from `../../../packages/expo-dev-menu`)
   - expo-dev-menu-interface (from `../../../packages/expo-dev-menu-interface/ios`)
   - expo-dev-menu/Tests (from `../../../packages/expo-dev-menu`)
+  - Expo/Benchmarks (from `../../../packages/expo`)
   - Expo/Tests (from `../../../packages/expo`)
   - ExpoAgeRange (from `../../../packages/expo-age-range/ios`)
   - ExpoAI (from `../../../packages/expo-ai/ios`)
@@ -3707,9 +3729,6 @@ DEPENDENCIES:
   - ExpoBackgroundTask/Tests (from `../../../packages/expo-background-task/ios`)
   - ExpoBattery (from `../../../packages/expo-battery/ios`)
   - ExpoBattery/Tests (from `../../../packages/expo-battery/ios`)
-  - ExpoBlob (from `../../../packages/expo-blob/ios`)
-  - ExpoBlob/Benchmarks (from `../../../packages/expo-blob/ios`)
-  - ExpoBlob/Tests (from `../../../packages/expo-blob/ios`)
   - ExpoBlur (from `../../../packages/expo-blur/ios`)
   - ExpoBrightness (from `../../../packages/expo-brightness/ios`)
   - ExpoBrightness/Tests (from `../../../packages/expo-brightness/ios`)
@@ -4014,9 +4033,6 @@ EXTERNAL SOURCES:
   ExpoBattery:
     inhibit_warnings: false
     :path: "../../../packages/expo-battery/ios"
-  ExpoBlob:
-    inhibit_warnings: false
-    :path: "../../../packages/expo-blob/ios"
   ExpoBlur:
     inhibit_warnings: false
     :path: "../../../packages/expo-blur/ios"
@@ -4469,7 +4485,6 @@ SPEC CHECKSUMS:
   ExpoBackgroundFetch: 136c0748aec011f67feab362fb39d4cd41e23070
   ExpoBackgroundTask: 1292c1b2b99dfa7333111d9b2e90aa6e08d74f4a
   ExpoBattery: 96df01bf3c5e13678076e3367544af106996e7af
-  ExpoBlob: 332054c868bf442e5dd4dca4a4e85c70ce167293
   ExpoBlur: 3f4d120e034673867f4e16dd40ddc7cd07a11bd9
   ExpoBrightness: fbe24cd36178e6d545872c87e409077fa98f8264
   ExpoBrownfield: b522a941ec65fe23d27f6a62ebe62863779dd3f3
