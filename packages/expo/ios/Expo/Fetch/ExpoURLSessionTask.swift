@@ -51,8 +51,10 @@ internal final class ExpoURLSessionTask: NSObject, URLSessionTaskDelegate, URLSe
     if let reportedRequestId {
       ExpoNetworkReporter.shared.willSendRequest(reportedRequestId, request: request as URLRequest)
     }
-    task.resume()
+    // Mark the response as started before resuming the task, so the `.started` transition is
+    // queued ahead of any callback the task delivers.
     self.delegate.urlSessionDidStart(self)
+    task.resume()
   }
 
   func cancel(urlSessionDelegate: URLSessionSessionDelegateProxy) {
