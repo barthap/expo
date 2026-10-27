@@ -76,6 +76,7 @@ export function getTestModules() {
     require('./tests/Crypto'),
     require('./tests/CryptoAES'),
     require('./tests/KeepAwake'),
+    require('./tests/Blob'),
     require('./tests/Blur'),
     require('./tests/HTML'),
     require('./tests/ImageManipulator'),
@@ -97,7 +98,6 @@ export function getTestModules() {
     if (!isRunningInExpoGo()) {
       modules.push(require('./tests/AppMetrics'));
     }
-    modules.push(require('./tests/Blob'));
     modules.push(require('./tests/FileSystem'));
     modules.push(require('./tests/Calendar'));
   }
