@@ -24,6 +24,8 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
+  - BlobUrlTester (0.0.1):
+    - ExpoModulesCore
   - boost (1.84.0):
     - ReactNativeDependencies
   - DoubleConversion (1.1.6):
@@ -3694,6 +3696,7 @@ PODS:
 
 DEPENDENCIES:
   - BenchmarkingModule (from `../modules/benchmarking/ios`)
+  - BlobUrlTester (from `../modules/blob-url-tester/ios`)
   - boost (from `build/rndeps-facades/boost`)
   - DoubleConversion (from `build/rndeps-facades/DoubleConversion`)
   - EASClient (from `../../../packages/expo-eas-client/ios`)
@@ -3970,6 +3973,9 @@ EXTERNAL SOURCES:
   BenchmarkingModule:
     inhibit_warnings: false
     :path: "../modules/benchmarking/ios"
+  BlobUrlTester:
+    inhibit_warnings: false
+    :path: "../modules/blob-url-tester/ios"
   boost:
     :path: build/rndeps-facades/boost
   DoubleConversion:
@@ -4463,6 +4469,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   BenchmarkingModule: 33366d281fa569a33c95ca4c87a8db3587200deb
+  BlobUrlTester: 72442202c158905cd3fc869746ea8978e608e697
   boost: 8502bfdc46e2804408af2e163049ece181009af4
   DoubleConversion: 501a575c40c0b50c89685762dd3e415e6bb26fb0
   EASClient: 07d09df72836b90102c11f2e44204f0f51bfdd06
