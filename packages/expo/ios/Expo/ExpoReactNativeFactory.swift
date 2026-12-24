@@ -35,8 +35,6 @@ public class ExpoReactNativeFactory: ExpoReactNativeFactoryObjC, ExpoReactNative
     }
   }
 
-  // `RCTBundleConfiguration` is only available in react-native 0.84+, so it doesn't exist yet on react-native-macos.
-#if os(iOS) || os(tvOS)
   private var _bundleConfiguration: RCTBundleConfiguration?
 
   public override var bundleConfiguration: RCTBundleConfiguration {
@@ -74,7 +72,6 @@ public class ExpoReactNativeFactory: ExpoReactNativeFactoryObjC, ExpoReactNative
     }
 #endif
   }
-#endif
 
   @MainActor
   private func makeRootViewFactory() -> RCTRootViewFactory {
@@ -117,9 +114,7 @@ public class ExpoReactNativeFactory: ExpoReactNativeFactoryObjC, ExpoReactNative
       fatalError("recreateRootView: Missing RCTReactNativeFactoryDelegate")
     }
 
-#if os(iOS) || os(tvOS)
     adoptInfoPlistMetroPort()
-#endif
 
     let rootView: UIView
     if let factory = self.rootViewFactory as? ExpoReactRootViewFactory {
@@ -128,8 +123,6 @@ public class ExpoReactNativeFactory: ExpoReactNativeFactoryObjC, ExpoReactNative
           return bundleURL
         }
       }
-      // bundleConfiguration is only accepted in react-native 0.84+
-#if os(iOS) || os(tvOS)
       let bundleConfiguration = ExpoBundleConfiguration.configuration(
         bundleURL: withBundleURL ?? factory.fallbackBundleURLBlock()
       )
@@ -142,14 +135,6 @@ public class ExpoReactNativeFactory: ExpoReactNativeFactoryObjC, ExpoReactNative
         bundleConfiguration: bundleConfiguration,
         devMenuConfiguration: self.devMenuConfiguration
       )
-#else
-      rootView = factory.superView(
-        withModuleName: moduleName ?? defaultModuleName,
-        initialProperties: initialProps,
-        launchOptions: launchOptions ?? [:],
-        devMenuConfiguration: self.devMenuConfiguration
-      )
-#endif
     } else {
       let configuration = self.rootViewFactory.value(forKey: "_configuration") as? RCTRootViewFactoryConfiguration
       if let bundleURL = withBundleURL {
@@ -157,7 +142,6 @@ public class ExpoReactNativeFactory: ExpoReactNativeFactoryObjC, ExpoReactNative
           return bundleURL
         }
       }
-#if os(iOS) || os(tvOS)
       let bundleConfiguration = ExpoBundleConfiguration.configuration(
         bundleURL: withBundleURL ?? configuration?.bundleURLBlock()
       )
@@ -168,13 +152,6 @@ public class ExpoReactNativeFactory: ExpoReactNativeFactoryObjC, ExpoReactNative
         bundleConfiguration: bundleConfiguration,
         devMenuConfiguration: self.devMenuConfiguration ?? RCTDevMenuConfiguration.default()
       )
-#else
-      rootView = rootViewFactory.view(
-        withModuleName: moduleName ?? defaultModuleName,
-        initialProperties: initialProps,
-        launchOptions: launchOptions
-      )
-#endif
     }
 
     return rootView

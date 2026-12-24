@@ -2,8 +2,6 @@
 
 #import <Expo/EXBundleConfiguration.h>
 
-#if TARGET_OS_IOS || TARGET_OS_TV
-
 @implementation EXBundleConfiguration {
   NSURL *_bundleURL;
 }
@@ -84,5 +82,3 @@
 }
 
 @end
-
-#endif
