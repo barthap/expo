@@ -63,7 +63,7 @@ describe(getReactNativeHostPackage, () => {
     expect(getReactNativeHostPackage('ios')).toBe('react-native');
     expect(getReactNativeHostPackage('android')).toBe('react-native');
     expect(getReactNativeHostPackage('tvos')).toBe('react-native-tvos');
-    expect(getReactNativeHostPackage('macos')).toBe('react-native-macos');
+    expect(getReactNativeHostPackage('macos')).toBe('react-native');
     expect(getReactNativeHostPackage('windows')).toBe('react-native-windows');
   });
 
